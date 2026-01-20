@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Defining CSS styles in class selectors */
+        .my-group {
+            background-color: red;
+            font-family: Arial, sans-serif;
+        }
+        .main {
+            color:white;
+            font-size: 75px;
+            font-weight: bold;
+        }
+        /* Defining CSS styles in ID selector */
+        #my-paragraph {
+            font-style: italic;
+            color: blue;
+            background-color: rgb(179, 255, 38);
+        }
+
+        /* The difference between class and ID selectors:
+           - Class selectors (.) can be applied to multiple elements.
+           - ID selectors (#) should be unique and applied to only one element per page.
+           
+           While the browser will render multiple elements with the same ID, it's invalid HTML and causes problems:
+
+            Why IDs must be unique:
+            1. JavaScript breaks
+            // Only gets the FIRST element with this ID
+            document.getElementById('my-paragraph'); // Returns only one element!
+            
+            2. CSS anchor links fail
+            <a href="#my-paragraph">Jump to paragraph</a>
+            <!-- Will only jump to the FIRST element with id="my-paragraph" -->
+            
+            3. Accessibility issues
+            Screen readers and assistive technologies expect unique IDs for proper navigation.
+
+            4. HTML validation fails
+            The W3C validator will report errors if you use duplicate IDs.
+        */
+    </style>
+</head>
+<body>
+    <h1 class="my-group main">Hello, World!</h1> <!-- Applying multiple classes to an element -->
+    <p>This is a paragraph.</p>
+    <p class="my-group">This is another paragraph.</p>
+    <p class="my-group">This is a third paragraph.</p>
+    <p >This is a fourth paragraph.</p>
+    <p id="my-paragraph">This is a fifth paragraph.</p> <!-- Applying ID selector to an element -->
+</body>
+</html>

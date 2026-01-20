@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Enllaçar activitat_4.xml amb activitat_4.xsd perquè validi els valors i l’estructura de
+l'XML.
+• Restringir que el preu dels productes sigui superior a 0,10 €.
+• Les categories dels productes no poden ser buides.
+• Les categories dels productes han de ser «frescos, secs, congelats, peix, multiproducte», cap
+altra categoria no es pot acceptar.
+• Els productes han de tenir codi.
+• Els productes han de tenir unitats.
+• La data de caducitat pot ser buida.-->
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    
+    <!-- Definició del tipus de dades per al codi del supermercat -->
+    <xs:simpleType name="codiSupermercat">
+        <xs:restriction base="xs:string">
+            <!-- Permet qualsevol cadena de text com a codi -->
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- REQUISIT: Les categories han de ser «frescos, secs, congelats, peix, multiproducte» 
+         SOLUCIÓ: Utilitzem xs:enumeration per restringir els valors acceptats.
+         Això assegura que cap altra categoria no es pot acceptar. -->
+    <xs:simpleType name="tipusCategoria">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="frescos"/>
+            <xs:enumeration value="secs"/>
+            <xs:enumeration value="congelats"/>
+            <xs:enumeration value="peix"/>
+            <xs:enumeration value="multiproducte"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- Tipus auxiliar per controlar ofertes -->
+    <xs:simpleType name="tipusOferta">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="si"/>
+            <xs:enumeration value="no"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- REQUISIT: El preu dels productes ha de ser superior a 0,10 €
+         SOLUCIÓ: Utilitzem xs:minExclusive amb valor 0.10 per assegurar que 
+         el preu sigui estrictament superior (>) a 0,10 €. -->
+    <xs:simpleType name="preuMinim">
+        <xs:restriction base="xs:decimal">
+            <xs:minExclusive value="0.10"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- REQUISIT: Els productes han de tenir unitats (no poden ser buides)
+         SOLUCIÓ: Utilitzem xs:minLength amb valor 1 per assegurar que 
+         la unitat tingui almenys un caràcter. -->
+    <xs:simpleType name="unitatNoBuida">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <xs:element name="supermercats">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="supermercat" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="nom" type="xs:string"/>
+                            <xs:element name="ubicacio" type="xs:string"/>
+                            <xs:element name="productes">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="producte" maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="nom" type="xs:string"/>
+                                                    <xs:element name="marca" type="xs:string"/>
+                                                    <!-- REQUISIT: Preu superior a 0,10 € -->
+                                                    <xs:element name="preu" type="preuMinim"/>
+                                                    <!-- REQUISIT: Unitats no buides -->
+                                                    <xs:element name="unitat" type="unitatNoBuida"/>
+                                                    <xs:element name="stock" type="xs:positiveInteger"/>
+                                                    <!-- REQUISIT: La data de caducitat pot ser buida
+                                                         SOLUCIÓ: minOccurs="0" permet que aquest element sigui opcional -->
+                                                    <xs:element name="caducitat" type="xs:string" minOccurs="0"/>
+                                                </xs:sequence>
+                                                <!-- REQUISIT: Els productes han de tenir codi
+                                                     SOLUCIÓ: use="required" fa obligatori l'atribut codi -->
+                                                <xs:attribute name="codi" type="xs:string" use="required"/>
+                                                <!-- REQUISIT: Les categories no poden ser buides i han de ser vàlides
+                                                     SOLUCIÓ: use="required" + tipus tipusCategoria (amb enumeracions) -->
+                                                <xs:attribute name="categoria" type="tipusCategoria" use="required"/>
+                                                <xs:attribute name="oferta" type="tipusOferta"/>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="codi" type="codiSupermercat" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+</xs:schema>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block vs Inline Elements</title>
+</head>
+<body>
+    <header>
+        <h1 style="background-color: lightblue;">Block vs Inline Elements Demo</h1>
+    </header>
+
+    <main>
+        <!-- BLOCK ELEMENTS SECTION -->
+        <!-- Block elements take up the full width available and start on a new line -->
+        <section style="background-color: #f0f0f0; padding: 20px; margin: 10px 0;">
+            <h2 style="background-color: lightcoral;">Block Elements</h2>
+            
+            <!-- H1 is a BLOCK element - takes full width, starts on new line -->
+            <h1 style="background-color: lightyellow;">This is an H1 heading (BLOCK)</h1>
+            
+            <!-- P is a BLOCK element - takes full width, starts on new line -->
+            <p style="background-color: lightgreen;">This is a paragraph element (BLOCK). Notice how it takes the full width available and pushes other elements to a new line.</p>
+            
+            <p style="background-color: lightpink;">This is another paragraph (BLOCK). Each paragraph starts on a new line.</p>
+            
+            <!-- DIV is a BLOCK element - generic container that takes full width -->
+            <div style="background-color: lavender; padding: 10px;">
+                This is a DIV element (BLOCK). It's a generic container that takes full width.
+            </div>
+            
+            <div style="background-color: peachpuff; padding: 10px;">
+                Another DIV (BLOCK). Each div starts on a new line automatically.
+            </div>
+            
+            <!-- TABLE is a BLOCK element -->
+            <table style="background-color: lightcyan; border: 2px solid black; width: 100%;">
+                <tr>
+                    <th>Column 1</th>
+                    <th>Column 2</th>
+                </tr>
+                <tr>
+                    <td>This is a TABLE (BLOCK)</td>
+                    <td>Tables take full width by default</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- INLINE ELEMENTS SECTION -->
+        <!-- Inline elements only take up as much width as needed and don't start on a new line -->
+        <section style="background-color: #e8e8e8; padding: 20px; margin: 10px 0;">
+            <h2 style="background-color: lightcoral;">Inline Elements</h2>
+            
+            <p style="background-color: white; padding: 10px;">
+                <!-- SPAN is an INLINE element - only takes width of its content -->
+                This paragraph contains 
+                <span style="background-color: yellow;">inline span elements</span> 
+                that only take up 
+                <span style="background-color: orange;">as much space</span> 
+                as their content needs. Notice they 
+                <span style="background-color: lime;">don't break to a new line</span>.
+            </p>
+            
+            <p style="background-color: white; padding: 10px;">
+                <!-- A (link) is an INLINE element -->
+                Here is a 
+                <a href="#" style="background-color: cyan;">link element (INLINE)</a> 
+                followed by text and a 
+                <button style="background-color: pink;">button (INLINE)</button> 
+                and then an 
+                <!-- IMG is an INLINE element -->
+                <img src="placeholder.jpg" alt="inline image" style="background-color: lightblue; width: 50px; height: 30px; vertical-align: middle;"> 
+                image. They all flow in the same line.
+            </p>
+            
+            <!-- Demonstration: Multiple inline elements in sequence -->
+            <div style="background-color: white; padding: 10px;">
+                <span style="background-color: red; color: white; padding: 5px;">Span 1</span>
+                <span style="background-color: blue; color: white; padding: 5px;">Span 2</span>
+                <span style="background-color: green; color: white; padding: 5px;">Span 3</span>
+                <a href="#" style="background-color: purple; color: white; padding: 5px;">Link</a>
+                <button style="background-color: brown; color: white; padding: 5px;">Button</button>
+                <!-- Notice: all inline elements flow horizontally -->
+            </div>
+        </section>
+
+        <!-- COMPARISON SECTION -->
+        <section style="background-color: #fff3cd; padding: 20px; margin: 10px 0;">
+            <h2 style="background-color: lightcoral;">Direct Comparison</h2>
+            
+            <h3 style="background-color: #d1ecf1;">Block Elements Stacked:</h3>
+            <!-- Block elements automatically stack vertically -->
+            <div style="background-color: #f8d7da; padding: 10px;">Block DIV 1</div>
+            <div style="background-color: #d4edda; padding: 10px;">Block DIV 2</div>
+            <div style="background-color: #d1ecf1; padding: 10px;">Block DIV 3</div>
+            
+            <h3 style="background-color: #d1ecf1;">Inline Elements Flow:</h3>
+            <!-- Inline elements flow horizontally until they run out of space -->
+            <div style="background-color: white; padding: 10px;">
+                <span style="background-color: #f8d7da; padding: 5px;">Inline SPAN 1</span>
+                <span style="background-color: #d4edda; padding: 5px;">Inline SPAN 2</span>
+                <span style="background-color: #d1ecf1; padding: 5px;">Inline SPAN 3</span>
+                <span style="background-color: #fff3cd; padding: 5px;">Inline SPAN 4</span>
+                <span style="background-color: #f8d7da; padding: 5px;">Inline SPAN 5</span>
+            </div>
+        </section>
+
+        <!-- KEY DIFFERENCES EXPLANATION -->
+        <section style="background-color: #e2e3e5; padding: 20px; margin: 10px 0;">
+            <h2 style="background-color: lightcoral;">Key Differences Summary</h2>
+            
+            <div style="background-color: white; padding: 15px; margin: 10px 0;">
+                <h3>Block Elements:</h3>
+                <ul>
+                    <li>Take up the full width available (stretch to fill parent container)</li>
+                    <li>Always start on a NEW line</li>
+                    <li>Force elements after them to start on a new line</li>
+                    <li>Can contain other block and inline elements</li>
+                    <li>Examples: <code>&lt;div&gt;, &lt;p&gt;, &lt;h1&gt;-&lt;h6&gt;, &lt;table&gt;, &lt;section&gt;, &lt;header&gt;, &lt;footer&gt;</code></li>
+                </ul>
+            </div>
+            
+            <div style="background-color: white; padding: 15px; margin: 10px 0;">
+                <h3>Inline Elements:</h3>
+                <ul>
+                    <li>Only take up as much width as their content needs</li>
+                    <li>Do NOT start on a new line</li>
+                    <li>Flow horizontally with other inline elements</li>
+                    <li>Cannot contain block elements (only other inline elements)</li>
+                    <li>Examples: <code>&lt;span&gt;, &lt;a&gt;, &lt;img&gt;, &lt;button&gt;, &lt;strong&gt;, &lt;em&gt;</code></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background-color: #343a40; color: white; padding: 20px; text-align: center;">
+        <p>End of Block vs Inline Elements Demo</p>
+    </footer>
+</body>
+</html>

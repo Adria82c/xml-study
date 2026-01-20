@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<productes>
+    <producte codi="P001" categoria="frescos" oferta="si">
+        <nom>Llet sencera</nom>
+        <marca>Puleva</marca>
+        <preu>1.20</preu>
+        <unitat>litre</unitat>
+        <stock>150</stock>
+        <caducitat>2025-12-15</caducitat>
+    </producte>
+    
+    <producte codi="P002" categoria="secs" oferta="no">
+        <nom>Pasta Galets</nom>
+        <marca>Gallo</marca>
+        <preu>0.70</preu>
+        <unitat>unitat</unitat>
+        <stock>600</stock>
+        <caducitat>2026-06-20</caducitat>
+    </producte>
+    
+    <producte codi="P003" categoria="congelats" oferta="si">
+        <nom>Gelats pirulo caixa</nom>
+        <marca>Frigo</marca>
+        <preu>3.80</preu>
+        <unitat>unitat</unitat>
+        <stock>80</stock>
+        <caducitat>2026-08-15</caducitat>
+    </producte>
+    
+    <producte codi="P004" categoria="peix" oferta="no">
+        <nom>Gamba Palamós gran</nom>
+        <marca>Bon Preu</marca>
+        <preu>75</preu>
+        <unitat>kg</unitat>
+        <stock>30</stock>
+        <caducitat>2025-10-20</caducitat>
+    </producte>
+</productes>

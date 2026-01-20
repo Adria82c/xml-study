@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT productes (producte+)>
+<!ELEMENT producte (nom, marca, preu, unitat, stock, caducitat)>
+<!ATTLIST producte
+    codi CDATA #REQUIRED
+    categoria (frescos|secs|congelats|peix|multiproducte) #REQUIRED
+    oferta (si|no) #IMPLIED
+>
+
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT marca (#PCDATA)>
+<!ELEMENT preu (#PCDATA)>
+<!ELEMENT unitat (#PCDATA)>
+<!ELEMENT stock (#PCDATA)>
+<!ELEMENT caducitat (#PCDATA)>
+
+
+<!-- *Amb aquesta validació fem que l’atribut preu sigui obligatori, però no podem comprovar que no 
+sigui buit.
+Per fer-ho, hauríem de modificar el DTD afegint :
+
+<!ELEMENT preu EMPTY>
+<!ATTLIST preu
+valor CDATA #REQUIRED >
+
+i modificant l’arxiu XML afegint a cada producte la variable valor en el preu:
+<preu valor="1.50"/> -->

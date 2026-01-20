@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- using style as an attribute-->
+    <h1 style="color: blueviolet;">This is a Heading h1</h1>
+    <p style="font-size: 18px; 
+    padding: 30px;
+    color: tomato; 
+    background-color: lime;">This is a sample paragraph with inline CSS styling.</p>
+
+    <!-- DIV CONTAINER EXAMPLE -->
+    <!-- A <div> is a generic container element used to group content for styling 
+    or layout purposes. It has no semantic meaning (unlike <section>, <header>, etc.) 
+    but is essential for CSS and JavaScript manipulation.-->
+    <section>
+        <h3>DIV Container Example</h3>
+        <p>A &lt;div&gt; is a generic container with no semantic meaning.</p>
+        
+        <!-- Example 1: Grouping related content -->
+        <div style="border: 2px solid blue; padding: 10px; margin: 10px 0;">
+            <h4>Product Card</h4>
+            <p>Product Name: Laptop</p>
+            <p>Price: $999</p>
+        </div>
+
+        <!-- Example 2: Nested divs for layout -->
+        <div style="background-color: lightgray; padding: 15px;">
+            <div style="background-color: white; padding: 10px; margin: 5px;">
+                <p>Inner div 1</p>
+            </div>
+            <div style="background-color: white; padding: 10px; margin: 5px;">
+                <p>Inner div 2</p>
+            </div>
+        </div>
+
+        <!-- Comparison: semantic vs non-semantic -->
+        <p><strong>Note:</strong> Use semantic elements like &lt;section&gt;, &lt;article&gt;, &lt;header&gt; when possible. Use &lt;div&gt; only when no semantic element fits.</p>
+    </section>
+
+    <!-- SPAN CONTAINER EXAMPLE -->
+    <section style="background-color: #f0f8ff; padding: 20px; margin: 10px 0; border: 2px dashed #4682b4;">
+        <h2 style="background-color: lightcoral;">SPAN Container - Deep Dive</h2>
+        
+        <!-- Definition and key characteristics -->
+        <div style="background-color: #fffacd; padding: 15px; margin: 10px 0; border-left: 5px solid #ffa500;">
+            <h3>What is a &lt;span&gt;?</h3>
+            <p><strong>Definition:</strong> A &lt;span&gt; is a generic <strong>inline container</strong> element with no semantic meaning.</p>
+            
+            <h4>Key Characteristics:</h4>
+            <ul>
+                <li><strong>Inline element:</strong> Flows with text, doesn't break to new line</li>
+                <li><strong>No semantic meaning:</strong> Unlike &lt;strong&gt; or &lt;em&gt;, it doesn't describe content</li>
+                <li><strong>Used for styling/scripting:</strong> Wraps text to apply CSS or JavaScript</li>
+                <li><strong>Smallest container:</strong> Only wraps the exact content you need</li>
+            </ul>
+            
+            <p><strong>Note:</strong> Think of &lt;span&gt; as a "styling hook" for inline content. It's the inline equivalent of &lt;div&gt;. Use semantic elements like &lt;strong&gt; or &lt;em&gt; when possible; use &lt;span&gt; only when no semantic alternative exists.</p>
+        </div>
+        
+        <!-- Practical examples -->
+        <h3>Practical Examples:</h3>
+        
+        <div style="background-color: white; padding: 15px; margin: 10px 0;">
+            <h4>Example 1: Styling part of text</h4>
+            <p>The temperature today is <span style="background-color: yellow; font-weight: bold;">25°C</span> and sunny.</p>
+        </div>
+        
+        <div style="background-color: white; padding: 15px; margin: 10px 0;">
+            <h4>Example 2: Multiple styled spans in one sentence</h4>
+            <p>
+                Status: <span style="background-color: green; color: white; padding: 2px 8px; border-radius: 3px;">Active</span> | 
+                Priority: <span style="background-color: red; color: white; padding: 2px 8px; border-radius: 3px;">High</span> | 
+                Progress: <span style="background-color: blue; color: white; padding: 2px 8px; border-radius: 3px;">75%</span>
+            </p>
+        </div>
+        
+        <div style="background-color: white; padding: 15px; margin: 10px 0;">
+            <h4>Example 3: Highlighting specific words</h4>
+            <p>
+                Please review the <span style="background-color: #ffeb3b;">important deadline</span> 
+                and submit your <span style="background-color: #ffeb3b;">final report</span> by Friday.
+            </p>
+        </div>
+        
+        <div style="background-color: white; padding: 15px; margin: 10px 0;">
+            <h4>Example 4: Color-coding text</h4>
+            <p>
+                Total sales: 
+                <span style="color: green; font-weight: bold;">$5,000 (Jan)</span> 
+                <span style="color: blue; font-weight: bold;">$7,200 (Feb)</span> 
+                <span style="color: red; font-weight: bold;">$3,800 (Mar)</span>
+            </p>
+        </div>
+    </section>
+    
+</body>
+</html>
